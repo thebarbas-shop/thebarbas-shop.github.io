@@ -15,6 +15,7 @@ El dueño es hispanohablante: todo el contenido, los commits y las respuestas va
 - Los textos entre corchetes (`[PRECIO]`, `[FECHA]`...) son datos pendientes del negocio: no inventarlos.
 - No publicar opiniones de clientes inventadas; solo la calificación real de Google.
 - Fotos en `img/` con los nombres de `img/LEEME.md`; si falta una, se muestra el recuadro de ayuda.
+- Al cambiar `css/styles.css` o `js/main.js`, sube el número `?v=` con que los carga `index.html` (los navegadores guardan la versión vieja hasta 10 minutos).
 
 ## Enlaces del negocio
 - Reservas: https://reservas.lizto.co/barbas_barbershop-gb
