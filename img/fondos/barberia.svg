@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='#D4A24C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+<!-- Portada: tijeras, peine, navaja y jarra -->
+<g transform='translate(20 22) rotate(-20 30 30)'><path d='M6 18 L34 34 M18 6 L34 34'/><circle cx='40' cy='52' r='7'/><circle cx='52' cy='40' r='7'/></g>
+<g transform='translate(140 30) rotate(25 40 20)'><rect x='0' y='8' width='80' height='14' rx='3'/><path d='M6 22v12 M14 22v12 M22 22v12 M30 22v12 M38 22v12 M46 22v12 M54 22v12 M62 22v12 M70 22v12'/></g>
+<g transform='translate(40 140) rotate(-35 40 20)'><path d='M0 20 h40 l26 -10 q8 10 0 20 l-26 -10'/><rect x='-30' y='14' width='30' height='12' rx='6'/></g>
+<g transform='translate(160 140)'><path d='M4 12 h40 v52 q0 8 -8 8 h-24 q-8 0 -8 -8z M44 22 h8 q8 0 8 8 v14 q0 8 -8 8 h-8'/><path d='M2 12 q4 -10 12 -6 q6 -8 14 -2 q8 -6 16 2 q6 0 4 8'/><path d='M16 30 v28 M26 30 v28 M36 30 v28'/></g>
+</svg>

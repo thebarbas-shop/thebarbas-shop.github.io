@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360' fill='none' stroke='#D4A24C' stroke-linecap='round'>
+<!-- Ubicación: calles de un mapa -->
+<path stroke-width='1.2' d='M0 40 H360 M0 130 H360 M0 230 H360 M0 310 H360 M50 0 V360 M150 0 V360 M260 0 V360 M330 0 V360 M100 130 V230 M205 40 V130 M205 230 V310 M0 85 H50 M260 180 H330'/>
+<path stroke-width='4' d='M0 360 L360 0'/>
+<path stroke-width='3' d='M0 190 C 90 165, 200 255, 360 190'/>
+<rect x='162' y='142' width='34' height='26' rx='3' stroke-width='1.2' opacity='.6'/>
+<rect x='62' y='244' width='26' height='52' rx='3' stroke-width='1.2' opacity='.6'/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='#D4A24C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+<!-- Club: tarjeta, moneda, estrella y regalo -->
+<g transform='translate(18 30) rotate(-12 42 27)'><rect x='0' y='0' width='84' height='54' rx='7'/><rect x='12' y='16' width='16' height='12' rx='2'/><path d='M12 40 h40 M60 40 h12'/></g>
+<g transform='translate(160 22)'><circle cx='30' cy='30' r='24'/><circle cx='30' cy='30' r='18' opacity='.6'/><path d='M36 22 q-3 -3 -6 -3 q-7 0 -7 5 q0 4 7 5 q7 1 7 6 q0 5 -7 5 q-4 0 -7 -3 M30 15 v4 M30 40 v4'/></g>
+<g transform='translate(40 148)'><path d='M30 4 L37 21 L55 22 L41 34 L46 52 L30 42 L14 52 L19 34 L5 22 L23 21 Z'/></g>
+<g transform='translate(158 146)'><path d='M4 24 h52 v12 h-52z M8 36 h44 v30 h-44z M30 24 v42'/><path d='M30 24 q-14 -18 -20 -6 q2 6 20 6 q18 0 20 -6 q-6 -12 -20 6'/></g>
+</svg>

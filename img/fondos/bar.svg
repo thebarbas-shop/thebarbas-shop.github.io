@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='#D4A24C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+<!-- Bar: bola de pool, taco, balón y vaso de cerveza -->
+<g transform='translate(20 20)'><circle cx='30' cy='30' r='26'/><circle cx='30' cy='27' r='11'/><circle cx='30' cy='23' r='3'/><circle cx='30' cy='31' r='4'/></g>
+<path d='M130 110 L220 20'/><path d='M206 34 L220 20' stroke-width='4'/><circle cx='150' cy='44' r='12'/>
+<g transform='translate(30 140)'><circle cx='30' cy='30' r='26'/><path d='M30 20 l9.5 7 -3.6 11 h-11.8 l-3.6 -11z'/><path d='M30 20 v-14 M39.5 27 l12 -5 M35.9 38 l8 10 M24.1 38 l-8 10 M20.5 27 l-12 -5'/></g>
+<g transform='translate(160 135)'><path d='M4 10 h40 l-5 62 q-1 6 -7 6 h-16 q-6 0 -7 -6z'/><path d='M4 10 q4 -8 12 -4 q6 -6 12 0 q8 -6 16 4'/><circle cx='18' cy='40' r='2'/><circle cx='28' cy='54' r='2.5'/><circle cx='22' cy='64' r='1.5'/></g>
+</svg>
