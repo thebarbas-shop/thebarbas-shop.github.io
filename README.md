@@ -28,7 +28,7 @@ img/            Cursores de tijeras y fotos (ver img/LEEME.md)
 - [ ] Agregar las fotos y el logo en `img/` (ver `img/LEEME.md`).
 - [ ] Poner la fecha del próximo partido en `data-fecha` (en `index.html`, formato `2026-12-20 19:00`, hora de Bogotá). Vacío = próximo sábado 7:00 p.m.
 - [ ] Confirmar el porcentaje de cashback en `data-pct` (hoy 8%).
-- [ ] Confirmar el horario del bar de noche.
+- [ ] Confirmar el horario del bar.
 
 ## Publicar en GitHub Pages
 
