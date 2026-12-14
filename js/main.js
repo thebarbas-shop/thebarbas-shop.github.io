@@ -75,9 +75,27 @@
   }, 1000);
   if (!reduceMotion) setInterval(rotate, 2600);
 
-  // ---------- Cinta: duplicar contenido para que el bucle no se corte ----------
+  // ---------- Cinta: repetir el contenido hasta cubrir la pantalla para que el bucle nunca quede vacío ----------
+  // La animación mueve la cinta -50%: cada mitad debe ser más ancha que la pantalla.
   var mq = document.querySelector('[data-marquee]');
-  if (mq) mq.innerHTML += mq.innerHTML;
+  if (mq) {
+    var mqBase = mq.innerHTML;
+    var mqWidth = 0;
+    var fillMarquee = function () {
+      var need = Math.max(window.innerWidth, mq.parentElement.offsetWidth) + 200;
+      if (need === mqWidth) return;
+      mqWidth = need;
+      mq.innerHTML = mqBase;
+      var copies = 1;
+      while (mq.scrollWidth < need && copies < 30) { mq.innerHTML += mqBase; copies++; }
+      mq.innerHTML += mq.innerHTML;
+      mq.style.animationDuration = (30 * copies) + 's'; // misma velocidad sin importar el ancho
+    };
+    fillMarquee();
+    var mqTimer = null;
+    window.addEventListener('resize', function () { clearTimeout(mqTimer); mqTimer = setTimeout(fillMarquee, 200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mqWidth = 0; fillMarquee(); });
+  }
 
   // ---------- Pestañas ----------
   document.querySelectorAll('[role="tablist"]').forEach(function (list) {
@@ -145,7 +163,6 @@
 
   // ---------- Parallax y barra de progreso ----------
   var heroBg = document.querySelector('[data-hero-bg]');
-  var big = document.querySelector('[data-big]');
   var layers = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
   var frame = null;
   function applyScroll() {
@@ -156,7 +173,6 @@
     body.style.setProperty('--prog', Math.min(1, y / max).toFixed(4));
     if (reduceMotion) return;
     if (heroBg) heroBg.style.transform = 'translate3d(0,' + Math.min(y * 0.35, 320) + 'px,0)';
-    if (big) big.style.transform = 'translate3d(' + (-y * 0.3) + 'px,0,0)';
     layers.forEach(function (el) {
       var p = el.parentElement.getBoundingClientRect();
       var s = parseFloat(el.getAttribute('data-speed')) || 0.1;

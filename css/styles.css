@@ -67,8 +67,6 @@ a, button, label, input { cursor: url(../img/tijeras-abiertas.svg) 3 3, pointer;
 .hero-bg { position: absolute; left: 0; right: 0; top: -90px; bottom: -90px; }
 .hero-bg .photo { align-items: flex-end; justify-content: flex-end; padding: 120px 40px; }
 .hero-shade { position: absolute; inset: 0; background: rgba(21,18,15,.8); pointer-events: none; }
-.big { position: absolute; left: 0; bottom: 30px; white-space: nowrap; pointer-events: none; }
-.big span { display: block; font: 700 230px/1 Oswald, sans-serif; color: transparent; -webkit-text-stroke: 1.5px rgba(244,238,230,.10); letter-spacing: 6px; transform: translate3d(calc(var(--mx,0) * -30px), calc(var(--my,0) * -12px), 0); transition: transform .4s ease-out; }
 .pole { position: absolute; right: 9%; top: 150px; width: 30px; height: 400px; border-radius: 15px; border: 4px solid var(--text); box-shadow: 0 0 60px rgba(212,162,76,.25); transform: translate3d(calc(var(--mx,0) * 26px), calc(var(--my,0) * 18px), 0) rotate(6deg); transition: transform .4s ease-out;
   background: repeating-linear-gradient(-45deg, #D4A24C 0 10px, #F4EEE6 10px 20px, #9E3A2C 20px 30px, #F4EEE6 30px 40px); background-size: 100% 56.57px; animation: pole 1.4s linear infinite; }
 @keyframes pole { to { background-position: 0 56.57px; } }
@@ -205,7 +203,7 @@ input[type=range] { accent-color: var(--bg); width: 100%; height: 28px; }
   .h2 { font-size: 36px; }
   .hero-h { font-size: 56px; }
   .wrap { padding: 0 20px; }
-  .pole, .big, .nav { display: none; }
+  .pole, .nav { display: none; }
   .header .btn { min-height: 44px; padding: 0 18px; }
   .neon { font-size: 40px; }
   .banner { padding: 28px 22px; }
