@@ -220,4 +220,28 @@
       body.style.setProperty('--my', (((e.clientY - b.top) / b.height) * 2 - 1).toFixed(3));
     });
   }
+
+  // ---------- Fondos de sección: burbujas (bar) y monedas (club) ----------
+  // Posiciones fijas (semilla) para que se vean igual en cada visita; en celular, la mitad.
+  var seed = 42;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var few = window.innerWidth < 760 ? 0.5 : 1;
+  document.querySelectorAll('[data-burbujas]').forEach(function (el) {
+    var n = Math.round((parseInt(el.getAttribute('data-burbujas'), 10) || 30) * few), h = '';
+    for (var i = 0; i < n; i++) {
+      var s = 8 + rnd() * 22;
+      h += '<span class="bu" style="left:' + (rnd() * 100).toFixed(1) + '%;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;--dx:' + ((rnd() - 0.5) * 80).toFixed(0) +
+        'px;animation-duration:' + (9 + rnd() * 10).toFixed(1) + 's;animation-delay:-' + (rnd() * 18).toFixed(1) + 's"></span>';
+    }
+    el.innerHTML = h;
+  });
+  document.querySelectorAll('[data-monedas]').forEach(function (el) {
+    var n = Math.round((parseInt(el.getAttribute('data-monedas'), 10) || 12) * few), h = '';
+    for (var i = 0; i < n; i++) {
+      var s = 22 + rnd() * 34, x = rnd() < 0.5 ? rnd() * 18 : 82 + rnd() * 16; // solo en los costados
+      h += '<span class="co" style="left:' + x.toFixed(1) + '%;top:' + (5 + rnd() * 85).toFixed(1) + '%;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) +
+        'px;animation-duration:' + (4 + rnd() * 5).toFixed(1) + 's;animation-delay:-' + (rnd() * 5).toFixed(1) + 's"></span>';
+    }
+    el.innerHTML = h;
+  });
 })();

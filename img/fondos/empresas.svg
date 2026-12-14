@@ -1,7 +1,0 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='#D4A24C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
-<!-- Empresas: maletín, corbata, edificio y café -->
-<g transform='translate(20 30)'><path d='M4 18 h72 v46 q0 4 -4 4 h-64 q-4 0 -4 -4z M28 18 v-8 q0 -4 4 -4 h16 q4 0 4 4 v8 M4 38 h72'/><rect x='35' y='33' width='10' height='10' rx='1'/></g>
-<g transform='translate(170 18)'><path d='M12 0 h16 l-3 10 h-10z M15 10 l-9 50 l14 14 l14 -14 l-9 -50'/></g>
-<g transform='translate(30 140)'><path d='M4 82 h64 M10 82 v-76 h30 v76 M40 32 h22 v50'/><path d='M18 18 h4 M28 18 h4 M18 30 h4 M28 30 h4 M18 42 h4 M28 42 h4 M18 54 h4 M28 54 h4 M48 44 h6 M48 56 h6 M48 68 h6'/></g>
-<g transform='translate(156 150)'><path d='M4 16 h40 v26 q0 14 -14 14 h-12 q-14 0 -14 -14z M44 22 h6 q8 0 8 9 q0 9 -8 9 h-6 M0 64 h52'/><path d='M14 10 q-4 -5 0 -10 M24 10 q-4 -5 0 -10 M34 10 q-4 -5 0 -10'/></g>
-</svg>

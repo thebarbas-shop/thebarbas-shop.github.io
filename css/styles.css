@@ -229,20 +229,50 @@ input[type=range] { accent-color: var(--bg); width: 100%; height: 28px; }
   transform: translate3d(calc(var(--mx,0) * -18px), calc(var(--my,0) * -12px), 0); transition: transform .5s ease-out; }
 @keyframes tile { to { background-position: 240px 240px; } }
 
-/* Secciones: patrón sutil, más visible en los bordes y casi invisible detrás del texto */
+/* Secciones: cada una con un fondo de estilo propio, sutil y detrás del contenido */
 .section, .cta { position: relative; isolation: isolate; }
-.sfx { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.15) 35%, #000 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.15) 35%, #000 100%); }
-.sfx::before { content: ''; position: absolute; inset: 0; opacity: .07; background-repeat: repeat; background-size: var(--t) var(--t); animation: sfx 120s linear infinite; }
-@keyframes sfx { to { background-position: var(--t) var(--t); } }
-@keyframes sfxUp { to { background-position: 0 calc(var(--t) * -1); } }
-.sfx-servicios::before { --t: 240px; background-image: url(../img/fondos/servicios.svg); }
-.sfx-bar::before       { --t: 240px; background-image: url(../img/fondos/bar.svg); animation-name: sfxUp; animation-duration: 90s; } /* sube como burbujas */
-.sfx-club::before      { --t: 240px; background-image: url(../img/fondos/club.svg); }
-.sfx-empresas::before  { --t: 240px; background-image: url(../img/fondos/empresas.svg); animation-duration: 160s; }
-.sfx-ubicacion::before { --t: 360px; background-image: url(../img/fondos/ubicacion.svg); opacity: .08; animation-duration: 200s; } /* mapa */
-.sfx-cta::before       { --t: 200px; background-image: url(../img/fondos/corte.svg); opacity: .09; }
+.sfx { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.sfx > * { position: absolute; pointer-events: none; }
+
+/* Servicios: rayas de poste de barbería en los bordes */
+.sfx-servicios { -webkit-mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000); mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000); }
+.sfx-servicios::before { content: ''; position: absolute; inset: -300px; opacity: .08; animation: rayas 14s linear infinite;
+  background: repeating-linear-gradient(-45deg, #9E3A2C 0 24px, transparent 24px 48px, #F4EEE6 48px 72px, transparent 72px 96px, #D4A24C 96px 120px, transparent 120px 144px); }
+@keyframes rayas { to { transform: translateX(203.65px); } } /* 144px / sen 45° = un ciclo exacto */
+
+/* Bar: burbujas de cerveza (las crea main.js con data-burbujas) */
+.sfx-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(0deg, rgba(227,163,59,.16), transparent); }
+.sfx-bar .bu { bottom: -30px; border-radius: 50%; border: 1.5px solid rgba(255,214,140,.55); background: radial-gradient(circle at 35% 30%, rgba(255,240,210,.5), transparent 60%); animation: subir linear infinite; }
+@keyframes subir { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx), -1100px); opacity: 0; } }
+
+/* Club: monedas que flotan y giran en los costados (las crea main.js con data-monedas) */
+.sfx-club .co { border-radius: 50%; border: 2px solid rgba(212,162,76,.35); box-shadow: inset 0 0 0 5px rgba(21,18,15,.6), inset 0 0 0 6.5px rgba(212,162,76,.25); animation: moneda ease-in-out infinite alternate; }
+@keyframes moneda { from { transform: translateY(0) rotateY(0deg); } to { transform: translateY(-40px) rotateY(180deg); } }
+
+/* Empresas: plano cuadriculado con una línea de luz que lo recorre */
+.sfx-empresas { -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.12) 35%, #000 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.12) 35%, #000 100%); }
+.sfx-empresas::before { content: ''; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(212,162,76,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(212,162,76,.13) 1px, transparent 1px), linear-gradient(rgba(212,162,76,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(212,162,76,.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+.sfx-empresas::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, transparent, rgba(212,162,76,.07), transparent); animation: scan 9s linear infinite; }
+@keyframes scan { from { transform: translateY(-120px); } to { transform: translateY(1400px); } }
+
+/* Ubicación: radar "aquí estamos" */
+.sfx-ubicacion::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(212,162,76,.06), rgba(212,162,76,.06)) 0 50% / 100% 1px no-repeat, linear-gradient(rgba(212,162,76,.06), rgba(212,162,76,.06)) 75% 0 / 1px 100% no-repeat; }
+.sfx-ubicacion .dot { right: 25%; top: 50%; width: 12px; height: 12px; margin: -6px -6px 0 0; border-radius: 50%; background: var(--ac); box-shadow: 0 0 16px var(--ac); opacity: .5; }
+.sfx-ubicacion .rg { right: 25%; top: 50%; width: 1200px; height: 1200px; margin: -600px -600px 0 0; border-radius: 50%; border: 1.5px solid rgba(212,162,76,.4); animation: radar 6s ease-out infinite; }
+.sfx-ubicacion .rg:nth-child(2) { animation-delay: -2s; }
+.sfx-ubicacion .rg:nth-child(3) { animation-delay: -4s; }
+@keyframes radar { from { transform: scale(.02); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+
+/* Final: foco de luz sobre el llamado */
+.sfx-cta .cone { left: 50%; top: 0; width: 900px; height: 100%; margin-left: -450px; background: linear-gradient(180deg, rgba(255,226,160,.13), rgba(255,226,160,.02) 85%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); filter: blur(10px); }
+.sfx-cta .floor { left: 50%; bottom: -60px; width: 900px; height: 160px; margin-left: -450px; border-radius: 50%; background: radial-gradient(ellipse, rgba(212,162,76,.16), transparent 70%); }
+
 @media (max-width: 760px) {
   .hero-fx .tile { opacity: .09; }
-  .sfx::before { opacity: .05; }
+  .sfx-servicios::before { opacity: .05; }
+  .sfx-club .co { opacity: .5; }
+  .sfx-ubicacion .dot, .sfx-ubicacion .rg { right: 50%; }
+  .sfx-cta .cone { width: 600px; margin-left: -300px; }
 }
